@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking de escuelas DJ en Bogotá</title>
+  <style>
+    :root {
+      --ink: #142033;
+      --muted: #647084;
+      --line: #dce3ec;
+      --paper: #ffffff;
+      --mist: #f6f8fb;
+      --teal: #0f8c80;
+      --coral: #e15b50;
+      --amber: #b7791f;
+      --violet: #6654d9;
+      --green: #18724b;
+      --shadow: 0 18px 42px rgba(20, 32, 51, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--mist);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(115deg, #102238 0%, #163a4b 48%, #0f6f78 100%);
+      color: white;
+      padding: 44px 0 34px;
+    }
+
+    header .shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+      max-width: 850px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 780px;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .stamp {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 8px;
+      padding: 12px 14px;
+      min-width: 216px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .stamp strong {
+      display: block;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    section {
+      margin: 26px 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+
+    .note {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--amber);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #2c384b;
+      line-height: 1.55;
+    }
+
+    .method {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 118px;
+    }
+
+    .metric .weight {
+      color: var(--coral);
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .winner {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .winner::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: var(--teal);
+    }
+
+    .winner:nth-child(2)::before {
+      background: var(--violet);
+    }
+
+    .winner:nth-child(3)::before {
+      background: var(--coral);
+    }
+
+    .rank {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .winner .score {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+      margin: 12px 0;
+    }
+
+    .winner p,
+    .school p,
+    .small {
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0 14px;
+    }
+
+    .controls input,
+    .controls select,
+    .controls button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    .controls button {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .controls button:hover {
+      background: #24314a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1060px;
+    }
+
+    th,
+    td {
+      padding: 13px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: #536075;
+      background: #f9fbfd;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    td:first-child {
+      font-weight: 800;
+      width: 64px;
+    }
+
+    .school-name {
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .bar {
+      height: 9px;
+      width: 100%;
+      background: #e8edf3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--teal);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #eef8f7;
+      color: #0c665e;
+      white-space: nowrap;
+    }
+
+    .tag.warn {
+      background: #fff3df;
+      color: #8a5a11;
+    }
+
+    .tag.risk {
+      background: #fdebea;
+      color: #a13b35;
+    }
+
+    .tag.scene {
+      background: #eeedff;
+      color: #4c3fb3;
+    }
+
+    .tag.formal {
+      background: #e9f6ef;
+      color: #16613f;
+    }
+
+    .schools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .school {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .school header {
+      background: none;
+      color: var(--ink);
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .school h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-score {
+      font-weight: 900;
+      color: var(--teal);
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .fact {
+      background: #f9fbfd;
+      border: 1px solid #e7edf4;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .sources {
+      columns: 2;
+      column-gap: 28px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .sources li {
+      break-inside: avoid;
+      margin: 0 0 9px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      header .shell,
+      .controls,
+      .podium,
+      .schools,
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+
+      .method {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stamp {
+        min-width: 0;
+      }
+
+      .sources {
+        columns: 1;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      header {
+        background: #fff;
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+
+      header .subtitle,
+      .stamp {
+        color: var(--ink);
+      }
+
+      .controls {
+        display: none;
+      }
+
+      .winner,
+      .school {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div>
+        <h1>Ranking de escuelas DJ en Bogotá</h1>
+        <p class="subtitle">Documento vivo para comparar programas, reseñas públicas, formalidad académica, práctica en cabina, precios y enfoque de escena. Pensado para alguien que quiere empezar desde cero y decidir con criterio.</p>
+      </div>
+      <div class="stamp">
+        <strong>Última revisión</strong>
+        22 de mayo de 2026<br>
+        Bogotá, Colombia
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="note">
+      Este ranking es editorial, no publicidad. Las reseñas cambian y varias escuelas no publican todos los precios, así que el puntaje favorece a las opciones con información verificable, mejor trazabilidad académica y reseñas más fáciles de auditar. Antes de pagar: agenda visita, pide pensum, contrato, política de devolución y confirma si la certificación es asistencia, certificación interna o título técnico laboral.
+    </section>
+
+    <section>
+      <h2>Metodología</h2>
+      <div class="method">
+        <div class="metric"><span class="weight">25%</span><strong>Formalidad</strong><p class="small">Aval, resolución, certificación externa y claridad del tipo de título.</p></div>
+        <div class="metric"><span class="weight">20%</span><strong>Currículo</strong><p class="small">Profundidad de mezcla, producción, performance, negocio y ruta desde cero.</p></div>
+        <div class="metric"><span class="weight">20%</span><strong>Práctica</strong><p class="small">Cabinas, estudios, horas reales de práctica y equipos publicados.</p></div>
+        <div class="metric"><span class="weight">20%</span><strong>Reseñas</strong><p class="small">Rating, volumen, fuente y confianza de la evidencia encontrada.</p></div>
+        <div class="metric"><span class="weight">10%</span><strong>Valor</strong><p class="small">Transparencia de precios, financiación y relación costo-beneficio.</p></div>
+        <div class="metric"><span class="weight">5%</span><strong>Escena</strong><p class="small">Networking, eventos, showcases, alianzas o circulación en clubes.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Top 3 general</h2>
+      <div class="podium">
+        <article class="winner">
+          <div class="rank">Puesto 1</div>
+          <h3>DNA Music</h3>
+          <div class="score">93/100</div>
+          <p>La opción más fuerte si quieres ruta profesional clara, certificaciones externas, precios publicados y mucha infraestructura de práctica.</p>
+        </article>
+        <article class="winner">
+          <div class="rank">Puesto 2</div>
+          <h3>Escuela DJ Beats</h3>
+          <div class="score">90/100</div>
+          <p>Excelente señal de reseñas y formación técnica presencial. Baja solo porque el precio no está tan visible como en otras opciones.</p>
+        </article>
+        <article class="winner">
+          <div class="rank">Puesto 3</div>
+          <h3>Digital Lab</h3>
+          <div class="score">80/100</div>
+          <p>Buena alternativa formal con enfoque práctico y precios publicados en diplomados; la señal de reseñas públicas es más pequeña.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tabla comparativa</h2>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Filtrar por escuela, barrio, enfoque o señal...">
+        <select id="sort">
+          <option value="rank">Ordenar por ranking</option>
+          <option value="score">Ordenar por puntaje</option>
+          <option value="reviews">Ordenar por reseñas</option>
+          <option value="price">Ordenar por precio visible</option>
+        </select>
+        <button id="reset" type="button">Limpiar filtros</button>
+      </div>
+      <div class="table-wrap">
+        <table id="rankingTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Escuela</th>
+              <th>Puntaje</th>
+              <th>Reseñas encontradas</th>
+              <th>Oferta / duración</th>
+              <th>Precio visible</th>
+              <th>Por qué queda ahí</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ficha por escuela</h2>
+      <div id="cards" class="schools"></div>
+    </section>
+
+    <section>
+      <h2>Mejor según tu objetivo</h2>
+      <div class="schools">
+        <article class="school">
+          <h3>Quiero título formal</h3>
+          <p>Empieza por DNA Music, Escuela DJ Beats y Digital Lab. Son las opciones con señales más claras de formación técnica laboral o aval de Secretaría de Educación.</p>
+        </article>
+        <article class="school">
+          <h3>Quiero tocar en escena electrónica</h3>
+          <p>Mira Deejay Academy, Baum Music School y MADSKILLS. Tienen más discurso y actividad alrededor de comunidad, clubes, electrónica, showcases o eventos.</p>
+        </article>
+        <article class="school">
+          <h3>Quiero algo intensivo y práctico</h3>
+          <p>32Beats, Deejay Academy y Baum son atractivas por cursos cortos. Pide una clase demo y confirma cuántas horas de cabina tendrás realmente.</p>
+        </article>
+        <article class="school">
+          <h3>Quiero mejor evidencia de reseñas</h3>
+          <p>DJ Beats y DNA Music tienen las señales más claras entre las fuentes públicas encontradas. Deejay Academy tiene volumen alto en un listado, pero la fuente es menos robusta.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fuentes</h2>
+      <ol class="sources">
+        <li><a href="https://dnamusic.edu.co/programas/dj-profesional/bogota" target="_blank" rel="noreferrer">DNA Music - DJ Profesional Bogotá</a>: precio, duración, sede, jornadas, certificación Serato y equipos.</li>
+        <li><a href="https://dnamusic.edu.co/sedes/bogota" target="_blank" rel="noreferrer">DNA Music - sede Bogotá</a>: programas, cabinas y próximos inicios.</li>
+        <li><a href="https://co.todosnegocios.com/dna-music_1r-1-7452178" target="_blank" rel="noreferrer">TodosNegocios - DNA Music</a>: rating público reportado 4,6 con más de 100 reseñas.</li>
+        <li><a href="https://djbeats.edu.co/cursos/dj-profesional-en-mezclas" target="_blank" rel="noreferrer">Escuela DJ Beats - DJ Profesional en Mezclas</a>: duración, intensidad, sedes y contenido.</li>
+        <li><a href="https://djbeats.edu.co/programas-tecnicos/tecnico-laboral-en-dj-productor" target="_blank" rel="noreferrer">Escuela DJ Beats - Técnico Laboral</a>: resolución, 864 horas y certificación.</li>
+        <li><a href="https://zaubee.com/biz/school-dj-beats-5a32cj4b" target="_blank" rel="noreferrer">Zaubee - School DJ Beats</a>: rating 5,0 con 144 reseñas y comentarios públicos.</li>
+        <li><a href="https://digitallab.edu.co/" target="_blank" rel="noreferrer">Digital Lab</a>: programas, metodología, sedes y contacto.</li>
+        <li><a href="https://digitallab.edu.co/diplomados-dj-productor/" target="_blank" rel="noreferrer">Digital Lab - Diplomados DJ Productor</a>: duración y valores por semestre.</li>
+        <li><a href="https://www.emagister.com.co/programa-tecnico-dj-productor-cursos-2602161.htm" target="_blank" rel="noreferrer">Emagister - Digital Lab Técnico DJ Productor</a>: duración, rango de precio y resolución oficial reportada.</li>
+        <li><a href="https://www.educaedu-colombia.com/centros/digital-dj-audio-professional-school-uni1862" target="_blank" rel="noreferrer">Educaedu - Digital DJ / Digital Lab</a>: rating 4,4 con 5 opiniones.</li>
+        <li><a href="https://www.djacademy.com.co/mezclas-dj-pro" target="_blank" rel="noreferrer">Deejay Academy - Mezclas DJ Pro</a>: niveles, horarios, ventajas y plan del curso.</li>
+        <li><a href="https://www.djacademy.com.co/contactanos" target="_blank" rel="noreferrer">Deejay Academy - contacto</a>: sede, certificaciones publicadas y datos de contacto.</li>
+        <li><a href="https://www.ableton.com/en/certified-training/deejay-academy-audio-recording-school/" target="_blank" rel="noreferrer">Ableton - Deejay Academy</a>: perfil como Ableton Certified Training.</li>
+        <li><a href="https://co.locale.online/dj-academy-audio-recording-school-1897693619.html" target="_blank" rel="noreferrer">Locale Online - Deejay Academy</a>: rating 4,2 con 665 votos.</li>
+        <li><a href="https://baummusicschool.com/cursos/curso-de-dj-bms" target="_blank" rel="noreferrer">Baum Music School - curso DJ</a>: niveles, fechas, precio desde $3.300.000 e intensidad 8-16 semanas.</li>
+        <li><a href="https://baummusicschool.com/" target="_blank" rel="noreferrer">Baum Music School - home</a>: egresados, satisfacción, cursos y testimonios.</li>
+        <li><a href="https://violinnetwork.com/en/directory/colombia/baum-music-school-bms" target="_blank" rel="noreferrer">Violin Network - Baum Music School</a>: rating 4,4 con 12 reseñas.</li>
+        <li><a href="https://madskills.academy/" target="_blank" rel="noreferrer">MADSKILLS Academy</a>: cursos, precios, estudios, profesores y ubicación.</li>
+        <li><a href="https://ingenieria.javeriana.edu.co/en/w/facultad-de-ingenieria-notas-de-interes-la-javeriana-vivi%C3%B3-una-experiencia-llena-de-m%C3%BAsica-e-inteligencia-aritifical-con-resonancias" target="_blank" rel="noreferrer">Javeriana - Resonancias</a>: alianza académica con MadSkills Academy.</li>
+        <li><a href="https://bogota.gov.co/que-hacer/cultura/programacion-franja-academica-monumentum-en-bogota-3-de-julio-2025" target="_blank" rel="noreferrer">Bogotá.gov.co - Monumentum</a>: alianza con DNA, Asobares, Javeriana, Clúster DJ y MadSkills.</li>
+        <li><a href="https://www.32beats.co/landing/curso_dj_experto.html" target="_blank" rel="noreferrer">32Beats - Curso DJ Experto</a>: duración, valor, mentorías y constancia.</li>
+        <li><a href="https://www.32beats.co/" target="_blank" rel="noreferrer">32Beats - home</a>: dirección, salas, clases personalizadas y valor alterno publicado.</li>
+        <li><a href="https://www.lasempresas.com.co/bogota/32beats-sas/" target="_blank" rel="noreferrer">Las Empresas - 32BEATS SAS</a>: datos empresariales y calificación externa 8,6/10.</li>
+        <li><a href="https://templodj.com/" target="_blank" rel="noreferrer">Templo DJ</a>: programas presenciales/online y horarios generales.</li>
+        <li><a href="https://es.cybo.com/CO-biz/templo-dj-academia-de-djs-produccion" target="_blank" rel="noreferrer">Cybo - Academia Templo DJ</a>: listado con 29 reseñas y datos de contacto.</li>
+        <li><a href="https://enbogota.com.co/sitios-centros-comerciales-cines-supermercados-y-tiendas/templo-dj-academia-de-djs-produccion" target="_blank" rel="noreferrer">EnBogotá - Templo DJ</a>: dirección alternativa y teléfono publicado.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    const schools = [
+      {
+        rank: 1,
+        name: "DNA Music",
+        score: 93,
+        reviewScore: 16,
+        reviewText: "4,6 / 5 con más de 100 reseñas reportadas en TodosNegocios.",
+        reviewConfidence: "Alta",
+        offer: "DJ Profesional, DJ Productor y Técnico Laboral DJ Productor. 6-12 meses para DJ Profesional; ruta técnica de más duración.",
+        price: "Desde $287.000/mes Flex; presencial desde $890.000/mes. Total DJ Profesional publicado: $1.365.000 a $4.290.000.",
+        priceRank: 2,
+        location: "Calle 45A #28-13, Teusaquillo.",
+        tags: ["formal", "serato", "cabinas", "precio claro"],
+        why: "Gana por combinar aval académico, certificación Serato, mucha infraestructura, jornadas claras y precios publicados.",
+        caution: "El presencial es más costoso; confirma si necesitas curso corto o título técnico.",
+        sources: [
+          ["Programa DJ Profesional", "https://dnamusic.edu.co/programas/dj-profesional/bogota"],
+          ["Sede Bogotá", "https://dnamusic.edu.co/sedes/bogota"],
+          ["Reseñas TodosNegocios", "https://co.todosnegocios.com/dna-music_1r-1-7452178"]
+        ]
+      },
+      {
+        rank: 2,
+        name: "Escuela DJ Beats",
+        score: 90,
+        reviewScore: 20,
+        reviewText: "5,0 / 5 con 144 reseñas en Zaubee; comentarios recientes positivos sobre docentes y equipos.",
+        reviewConfidence: "Alta",
+        offer: "DJ Profesional en Mezclas, DJ Productor Musical y Técnico Laboral en DJ Productor de Mezclas.",
+        price: "No visible en las páginas revisadas.",
+        priceRank: 7,
+        location: "Chapinero: Av. Caracas #46-57. Venecia: Diag. 45B Sur #53A-53.",
+        tags: ["formal", "mejor reseña", "presencial", "dos sedes"],
+        why: "Muy fuerte en reseñas, aval de Secretaría de Educación, clases semipersonalizadas y sedes al norte y sur.",
+        caution: "Pide cotización completa, matrícula, materiales y costos de práctica antes de comparar con DNA.",
+        sources: [
+          ["DJ Profesional en Mezclas", "https://djbeats.edu.co/cursos/dj-profesional-en-mezclas"],
+          ["Técnico Laboral", "https://djbeats.edu.co/programas-tecnicos/tecnico-laboral-en-dj-productor"],
+          ["Reseñas Zaubee", "https://zaubee.com/biz/school-dj-beats-5a32cj4b"]
+        ]
+      },
+      {
+        rank: 3,
+        name: "Digital Lab",
+        score: 80,
+        reviewScore: 12,
+        reviewText: "4,4 / 5 con 5 opiniones en Educaedu; señal limitada pero positiva.",
+        reviewConfidence: "Media",
+        offer: "Programa Técnico DJ Productor, diplomados DJ Productor y Mezcla DJ & Live.",
+        price: "Diplomado DJ Productor: $3.500.000 por semestre. Mezcla DJ & Live: $3.240.000; sábados: $2.300.000. Emagister reporta técnico de 5 meses y rango $1.500.001-$3.000.000.",
+        priceRank: 4,
+        location: "Carrera 16A #57-54, Chapinero Divino Salvador.",
+        tags: ["formal", "laboratorio", "precio visible"],
+        why: "Buena ruta formal y práctica, con sedes, metodología de laboratorio y precios publicados en diplomados.",
+        caution: "El volumen de reseñas públicas encontradas es pequeño; valida egresados recientes.",
+        sources: [
+          ["Digital Lab", "https://digitallab.edu.co/"],
+          ["Diplomados DJ Productor", "https://digitallab.edu.co/diplomados-dj-productor/"],
+          ["Reseñas Educaedu", "https://www.educaedu-colombia.com/centros/digital-dj-audio-professional-school-uni1862"]
+        ]
+      },
+      {
+        rank: 4,
+        name: "Deejay Academy",
+        score: 74,
+        reviewScore: 13,
+        reviewText: "4,2 / 5 con 665 votos en Locale Online; fuente útil pero menos robusta que Google directo.",
+        reviewConfidence: "Media",
+        offer: "Mezclas DJ Pro, Producción Musical, DJ Productor y opciones online.",
+        price: "No visible en páginas revisadas; publica financiación con SUFI/Addi.",
+        priceRank: 8,
+        location: "Calle 134A #19A-53, Bogotá; también sede campestre Chía/Cajicá.",
+        tags: ["ableton", "escena", "electrónica", "financiación"],
+        why: "Tiene trayectoria, señales de certificaciones de software y un enfoque fuerte en electrónica y producción.",
+        caution: "Confirma precios, contrato y si tu certificado es de asistencia, marca aliada o título formal.",
+        sources: [
+          ["Mezclas DJ Pro", "https://www.djacademy.com.co/mezclas-dj-pro"],
+          ["Contacto y certificaciones", "https://www.djacademy.com.co/contactanos"],
+          ["Ableton Certified Training", "https://www.ableton.com/en/certified-training/deejay-academy-audio-recording-school/"],
+          ["Reseñas Locale Online", "https://co.locale.online/dj-academy-audio-recording-school-1897693619.html"]
+        ]
+      },
+      {
+        rank: 5,
+        name: "Baum Music School",
+        score: 69,
+        reviewScore: 12,
+        reviewText: "4,4 / 5 con 12 reseñas en Violin Network; además publica satisfacción interna de 94%.",
+        reviewConfidence: "Media",
+        offer: "Curso de DJ 'Aprende a Mezclar' con niveles básico, avanzado y profesional.",
+        price: "Desde $3.300.000.",
+        priceRank: 5,
+        location: "Bogotá; la página enlaza contacto por WhatsApp.",
+        tags: ["escena", "electrónica", "precio visible", "8-16 semanas"],
+        why: "Buena opción de escena electrónica y formato corto; publica precio, niveles y énfasis práctico 80/20.",
+        caution: "No encontré aval formal comparable a DNA, DJ Beats o Digital Lab; valida alcance del certificado.",
+        sources: [
+          ["Curso DJ BMS", "https://baummusicschool.com/cursos/curso-de-dj-bms"],
+          ["Baum Music School", "https://baummusicschool.com/"],
+          ["Reseñas Violin Network", "https://violinnetwork.com/en/directory/colombia/baum-music-school-bms"]
+        ]
+      },
+      {
+        rank: 6,
+        name: "32Beats",
+        score: 58,
+        reviewScore: 6,
+        reviewText: "Calificación externa empresarial 8,6/10 en Las Empresas; no encontré volumen claro de reseñas educativas.",
+        reviewConfidence: "Baja",
+        offer: "Curso DJ Experto, clases 1 a 1, salas de práctica y clase demo.",
+        price: "Curso publicado en landing: $2.550.000. Home publica $3.140.000. Clases personalizadas desde $100.000.",
+        priceRank: 3,
+        location: "Carrera 71A #5A-80, Bogotá.",
+        tags: ["práctico", "1 a 1", "precio a confirmar"],
+        why: "Interesante para práctica intensiva y acompañamiento personalizado, con sala propia y curso de 128 horas.",
+        caution: "Hay dos precios publicados; confirma valor vigente, descuento, horas de cabina y tipo de constancia.",
+        sources: [
+          ["Curso DJ Experto", "https://www.32beats.co/landing/curso_dj_experto.html"],
+          ["32Beats", "https://www.32beats.co/"],
+          ["Datos y calificación externa", "https://www.lasempresas.com.co/bogota/32beats-sas/"]
+        ]
+      },
+      {
+        rank: 7,
+        name: "MADSKILLS Academy",
+        score: 56,
+        reviewScore: 4,
+        reviewText: "No encontré rating independiente sólido. Sí hay señales de actividad en alianzas y eventos académicos.",
+        reviewConfidence: "Baja",
+        offer: "DJ Básico, DJ Avanzado, DJ Profesional Integral, tornamesismo, técnica en vinilo y producción.",
+        price: "DJ Básico/Avanzado: $1.500.000. DJ Profesional Integral: $2.600.000. Tornamesismo: $2.000.000.",
+        priceRank: 1,
+        location: "Chapinero, Bogotá.",
+        tags: ["escena", "vinilo", "precio visible", "eventos"],
+        why: "Atractiva para electrónica, vinilo y formación modular; además aparece en alianzas académicas recientes.",
+        caution: "La sección de testimonios de su web muestra contenido genérico de plantilla; pide referencias reales.",
+        sources: [
+          ["MADSKILLS Academy", "https://madskills.academy/"],
+          ["Javeriana Resonancias", "https://ingenieria.javeriana.edu.co/en/w/facultad-de-ingenieria-notas-de-interes-la-javeriana-vivi%C3%B3-una-experiencia-llena-de-m%C3%BAsica-e-inteligencia-aritifical-con-resonancias"],
+          ["Bogotá.gov.co Monumentum", "https://bogota.gov.co/que-hacer/cultura/programacion-franja-academica-monumentum-en-bogota-3-de-julio-2025"]
+        ]
+      },
+      {
+        rank: 8,
+        name: "Templo DJ",
+        score: 44,
+        reviewScore: 8,
+        reviewText: "Cybo lista 29 reseñas, pero la evidencia de rating y programa es menos clara; otros directorios muestran datos antiguos o inconsistentes.",
+        reviewConfidence: "Baja",
+        offer: "DJ de Club y Festival, Producción Musical, Master DJ Productor; presencial y online.",
+        price: "No visible en páginas revisadas.",
+        priceRank: 9,
+        location: "Direcciones públicas inconsistentes: sitio oficial no lo deja claro; directorios reportan Teusaquillo o Calle 36.",
+        tags: ["online", "verificar", "info incompleta"],
+        why: "Permanece en el radar por trayectoria y oferta DJ/productor, pero baja por poca claridad verificable.",
+        caution: "Confirma dirección, precio, profesor, certificado y reseñas recientes antes de separar cupo.",
+        sources: [
+          ["Templo DJ", "https://templodj.com/"],
+          ["Cybo Templo DJ", "https://es.cybo.com/CO-biz/templo-dj-academia-de-djs-produccion"],
+          ["EnBogotá Templo DJ", "https://enbogota.com.co/sitios-centros-comerciales-cines-supermercados-y-tiendas/templo-dj-academia-de-djs-produccion"]
+        ]
+      }
+    ];
+
+    const tableBody = document.querySelector("#rankingTable tbody");
+    const cards = document.querySelector("#cards");
+    const search = document.querySelector("#search");
+    const sort = document.querySelector("#sort");
+    const reset = document.querySelector("#reset");
+
+    function tagClass(tag) {
+      if (["formal", "serato", "ableton"].includes(tag)) return "formal";
+      if (["escena", "electrónica", "vinilo", "eventos"].includes(tag)) return "scene";
+      if (["verificar", "info incompleta", "precio a confirmar"].includes(tag)) return "risk";
+      if (["precio visible", "precio claro", "financiación"].includes(tag)) return "warn";
+      return "";
+    }
+
+    function confidenceClass(confidence) {
+      if (confidence === "Alta") return "formal";
+      if (confidence === "Media") return "warn";
+      return "risk";
+    }
+
+    function filteredSchools() {
+      const term = search.value.trim().toLowerCase();
+      let list = schools.filter((school) => {
+        const haystack = [
+          school.name,
+          school.reviewText,
+          school.offer,
+          school.price,
+          school.location,
+          school.tags.join(" "),
+          school.why,
+          school.caution
+        ].join(" ").toLowerCase();
+        return haystack.includes(term);
+      });
+
+      const selectedSort = sort.value;
+      list = [...list].sort((a, b) => {
+        if (selectedSort === "score") return b.score - a.score;
+        if (selectedSort === "reviews") return b.reviewScore - a.reviewScore;
+        if (selectedSort === "price") return a.priceRank - b.priceRank;
+        return a.rank - b.rank;
+      });
+
+      return list;
+    }
+
+    function render() {
+      const list = filteredSchools();
+      tableBody.innerHTML = list.map((school) => `
+        <tr>
+          <td>${school.rank}</td>
+          <td>
+            <span class="school-name">${school.name}</span>
+            <span class="small">${school.location}</span><br>
+            ${school.tags.map((tag) => `<span class="tag ${tagClass(tag)}">${tag}</span>`).join("")}
+          </td>
+          <td>
+            <strong>${school.score}/100</strong>
+            <div class="bar"><span style="width:${school.score}%"></span></div>
+          </td>
+          <td>
+            ${school.reviewText}<br>
+            <span class="tag ${confidenceClass(school.reviewConfidence)}">Confianza ${school.reviewConfidence}</span>
+          </td>
+          <td>${school.offer}</td>
+          <td>${school.price}</td>
+          <td>${school.why}</td>
+        </tr>
+      `).join("");
+
+      cards.innerHTML = list.map((school) => `
+        <article class="school">
+          <header>
+            <div>
+              <h3>${school.rank}. ${school.name}</h3>
+              <p>${school.location}</p>
+            </div>
+            <div class="mini-score">${school.score}/100</div>
+          </header>
+          <p>${school.why}</p>
+          <div class="grid-two">
+            <div class="fact">
+              <strong>Reseñas</strong>
+              <p class="small">${school.reviewText}</p>
+            </div>
+            <div class="fact">
+              <strong>Alerta</strong>
+              <p class="small">${school.caution}</p>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            ${school.sources.map(([label, url]) => `<a class="tag" href="${url}" target="_blank" rel="noreferrer">${label}</a>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    search.addEventListener("input", render);
+    sort.addEventListener("change", render);
+    reset.addEventListener("click", () => {
+      search.value = "";
+      sort.value = "rank";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
