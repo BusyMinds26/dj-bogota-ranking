@@ -1,0 +1,13 @@
+{
+  "name": "scrape-blueprint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scrapes a landing page and produces a replicable blueprint (structure, copy, styles, assets, screenshots).",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "scrape": "node scrape.js"
+  },
+  "dependencies": {
+    "playwright": "^1.56.1"
+  }
+}
